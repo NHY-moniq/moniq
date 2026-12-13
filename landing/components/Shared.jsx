@@ -130,7 +130,7 @@ const ScreenshotImage = ({ src, alt = '', fallback = null, fit = 'cover' }) => {
 };
 
 // Store badges — Apple / Google 공식 배지 애셋을 그대로 사용한다(변형 금지).
-// 출시 전이므로 링크 대신 "곧 출시" 툴팁을 띄운다. 출시 후 href로 교체.
+// 각 배지는 해당 스토어의 앱 다운로드 페이지로 연결한다.
 //
 // 두 배지의 시각적 높이를 맞추는 방법:
 //   App Store SVG는 여백 없이 마크로 꽉 차 있다 (129.7 x 40).
@@ -142,59 +142,37 @@ const PLAY_PADDING_RATIO = 1.3021;
 const STORE_BADGES = [
   {
     key: 'ios',
+    href: 'https://apps.apple.com/kr/app/onoroff-%EA%B7%BC%EB%AC%B4%ED%91%9C-%EA%B4%80%EB%A6%AC/id6797477779',
     src: 'assets/badges/Download_on_the_App_Store_Badge_KR_RGB_blk_100317.svg',
     alt: 'App Store에서 다운로드',
     height: BADGE_HEIGHT,
   },
   {
     key: 'android',
+    href: 'https://play.google.com/store/apps/details?id=com.maybe.onoroff&pcampaignid=web_share',
     src: 'assets/badges/ko_badge_web_generic.png',
     alt: 'Google Play에서 다운로드',
     height: Math.round(BADGE_HEIGHT * PLAY_PADDING_RATIO),
   },
 ];
 
-const ComingSoonButtons = () => {
-  const [tip, setTip] = React.useState(null); // 'ios' | 'android' | null
-
-  const onTap = (which) => {
-    setTip(which);
-    setTimeout(() => setTip(null), 1800);
-  };
-
-  return (
-    <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
-      {STORE_BADGES.map(b => (
-        <div key={b.key} style={{ position: 'relative', display: 'inline-flex' }}>
-          <button
-            onClick={() => onTap(b.key)}
-            aria-label={b.alt}
-            style={{
-              background: 'transparent', border: 'none', padding: 0,
-              cursor: 'pointer', lineHeight: 0, display: 'inline-flex',
-            }}
-          >
-            <img src={b.src} alt={b.alt} style={{ height: b.height, width: 'auto', display: 'block' }} />
-          </button>
-          {tip === b.key && (
-            <div style={{
-              position: 'absolute', top: 'calc(100% + 8px)', left: 0, whiteSpace: 'nowrap',
-              background: '#312F23', color: '#FCF6E3',
-              padding: '8px 14px', borderRadius: 9999,
-              font: '700 12px/1 var(--font-family)',
-              boxShadow: '0 8px 20px rgba(49,47,35,.25)',
-              animation: 'fadeIn .18s ease-out', zIndex: 5,
-            }}>
-              <span className="material-symbols-outlined" style={{ fontSize: 14, fontVariationSettings: "'FILL' 1", marginRight: 6, verticalAlign: -2 }}>schedule</span>
-              곧 출시돼요 · 잠시만 기다려주세요
-            </div>
-          )}
-        </div>
-      ))}
-      <style>{`@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }`}</style>
-    </div>
-  );
-};
+const StoreDownloadButtons = () => (
+  <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
+    {STORE_BADGES.map(b => (
+      <a
+        key={b.key}
+        href={b.href}
+        aria-label={b.alt}
+        style={{
+          background: 'transparent', border: 'none', padding: 0,
+          cursor: 'pointer', lineHeight: 0, display: 'inline-flex',
+        }}
+      >
+        <img src={b.src} alt={b.alt} style={{ height: b.height, width: 'auto', display: 'block' }} />
+      </a>
+    ))}
+  </div>
+);
 
 // ─────────────────────────────────────────────
 // Layered-mockup primitives (듀팅식 멀티스크린 강조)
@@ -280,4 +258,4 @@ const LegendChips = ({ items = [], style }) => (
   </div>
 );
 
-Object.assign(window, { LandingEyebrow, LandingChip, LandingButton, LandingCard, PhoneFrame, Section, Mascot, ComingSoonButtons, ScreenshotImage, FloatingPanel, PhoneStack, LegendChips });
+Object.assign(window, { LandingEyebrow, LandingChip, LandingButton, LandingCard, PhoneFrame, Section, Mascot, StoreDownloadButtons, ScreenshotImage, FloatingPanel, PhoneStack, LegendChips });
