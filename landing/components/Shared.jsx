@@ -93,8 +93,8 @@ const PhoneFrame = ({ children, bg = '#FCF6E3', width = 320, height = 640, tilt 
 );
 
 // Section wrapper
-const Section = ({ children, bg = 'transparent', paddingY = 120, style }) => (
-  <section className="landing-section" style={{
+const Section = ({ id, children, bg = 'transparent', paddingY = 120, style }) => (
+  <section id={id} className="landing-section" style={{
     background: bg, padding: `${paddingY}px 40px`, position: 'relative', overflow: 'hidden', ...style,
   }}>
     <div style={{ maxWidth: 1280, margin: '0 auto', position: 'relative' }}>{children}</div>

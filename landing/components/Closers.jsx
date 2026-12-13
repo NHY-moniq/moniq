@@ -21,7 +21,7 @@ const FAQ = () => {
     },
   ];
   return (
-    <Section paddingY={120} bg="#F7F1DC">
+    <Section id="faq" paddingY={120} bg="#F7F1DC">
       <div className="split-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: 80, alignItems: 'flex-start' }}>
         <div>
           <LandingEyebrow>FAQ</LandingEyebrow>
