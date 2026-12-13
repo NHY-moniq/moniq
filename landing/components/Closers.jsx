@@ -4,8 +4,8 @@ const FAQ = () => {
   const [open, setOpen] = React.useState(0);
   const items = [
     {
-      q: '무료로 쓸 수 있나요?',
-      a: '개인 사용자는 무료로 쓸 수 있게 준비 중이에요.<br />병동 단위 팀 관리는 출시 시점에 안내드릴게요.',
+      q: '어디서 다운로드할 수 있나요?',
+      a: 'App Store와 Google Play에서 OnorOff를 다운로드할 수 있어요.<br />페이지의 다운로드 버튼을 눌러 바로 시작해보세요.',
     },
     {
       q: '어떤 교대근무자가 쓸 수 있나요?',
@@ -13,7 +13,7 @@ const FAQ = () => {
     },
     {
       q: '내 병동에 도입하려면 어떻게 하나요?',
-      a: '수간호사님이 앱 안에서 팀을 만들면 바로 시작할 수 있어요.<br />대규모 도입은 출시 후 안내드릴게요.',
+      a: '수간호사님이 앱 안에서 팀을 만들면 바로 시작할 수 있어요.',
     },
     {
       q: '야간 근무 규칙 같은 것도 지킬 수 있나요?',
@@ -29,8 +29,8 @@ const FAQ = () => {
             자주 묻는 질문.
           </h2>
           <p style={{ font: '500 16px/1.6 var(--font-family)', color: '#5F5C4D', marginTop: 20 }}>
-            연락처는 출시 시점에 안내드릴게요.<br />
-            그때까지 궁금한 점은 잠시만 기다려주세요.
+            OnorOff를 시작하기 전에<br />
+            궁금한 점을 확인해보세요.
           </p>
         </div>
         <div>
@@ -71,10 +71,10 @@ const FinalCTA = () => (
           오늘부터 근무표,<br />가볍게 시작해요.
         </h2>
         <p style={{ font: '600 18px/1.55 var(--font-family)', color: 'rgba(255,255,255,.9)', marginTop: 22, maxWidth: 520, margin: '22px auto 0' }}>
-          iOS · Android 곧 출시돼요. 출시 알림을 먼저 받아보세요.
+          iOS · Android에서 지금 다운로드하고 시작해보세요.
         </p>
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: 36 }}>
-          <ComingSoonButtons />
+          <StoreDownloadButtons />
         </div>
       </div>
     </div>

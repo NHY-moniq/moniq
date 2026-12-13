@@ -18,7 +18,6 @@ const LandingNav = () => (
       {['기능', '팀 스케줄', '요청하기', 'FAQ'].map(l => (
         <a className="landing-nav-link" key={l} href="#" style={{ font: '700 13px/1 var(--font-family)', color: '#5F5C4D', textDecoration: 'none', padding: '10px 14px', borderRadius: 9999, whiteSpace: 'nowrap' }}>{l}</a>
       ))}
-      <LandingButton kind="primary" small>준비 중</LandingButton>
     </div>
   </div>
 );
@@ -71,7 +70,7 @@ const LandingHero = ({ tweaks }) => {
             팀 근무표는 규칙 기반으로 자동 생성,<br />
             교대·변경 요청은 한 번의 탭으로 끝내세요.
           </p>
-          <ComingSoonButtons />
+          <StoreDownloadButtons />
           <div style={{ display: 'flex', gap: 16, marginTop: 36, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ font: '600 13px/1.5 var(--font-family)', color: '#5F5C4D' }}>
               규칙 기반 자동 생성 · 자연어 커스텀 룰 · AI 분석 리포트
