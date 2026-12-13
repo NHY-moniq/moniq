@@ -43,7 +43,7 @@ const FeaturePersonalCalendar = () => (
 
 // Feature 2: Team calendar — free team creation + shared schedule view
 const FeatureTeamCalendar = () => (
-  <Section bg="#F7F1DC" paddingY={140}>
+  <Section id="team-schedule" bg="#F7F1DC" paddingY={140}>
     <div className="split-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80, alignItems: 'center' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {/* 팀 캘린더 — 메인, 원래 사이즈 */}
@@ -155,7 +155,7 @@ const FeatureTeamCalendar = () => (
 
 // Feature 4: Swap request
 const FeatureSwap = () => (
-  <Section paddingY={140}>
+  <Section id="requests" paddingY={140}>
     <div className="split-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80, alignItems: 'center' }}>
       <div>
         <LandingEyebrow style={{ color: '#0061A4' }}>Feature · 05</LandingEyebrow>
@@ -254,7 +254,7 @@ const FeatureScheduleAutoGen = () => {
     { icon: 'workspace_premium', label: '숙련도 배치', sub: '신입-베테랑 균형을 자동으로 조정해요' },
   ];
   return (
-    <Section paddingY={180}>
+    <Section id="features" paddingY={180}>
       <div style={{ textAlign: 'center', marginBottom: 56 }}>
         <LandingChip icon="auto_awesome" bg="rgba(255,193,7,.18)" color="#6B5300">Feature · 01 — Schedule Generation</LandingChip>
         <h2 style={{

@@ -15,8 +15,13 @@ const LandingNav = () => (
       <div className="landing-nav-logo" style={{ display: 'flex', alignItems: 'center', gap: 10, marginRight: 24 }}>
         <img src="assets/app_logo.png" alt="OnorOff" style={{ height: 28, objectFit: 'contain' }} />
       </div>
-      {['기능', '팀 스케줄', '요청하기', 'FAQ'].map(l => (
-        <a className="landing-nav-link" key={l} href="#" style={{ font: '700 13px/1 var(--font-family)', color: '#5F5C4D', textDecoration: 'none', padding: '10px 14px', borderRadius: 9999, whiteSpace: 'nowrap' }}>{l}</a>
+      {[
+        { label: '기능', href: '#features' },
+        { label: '요청하기', href: '#requests' },
+        { label: '팀 스케줄', href: '#team-schedule' },
+        { label: 'FAQ', href: '#faq' },
+      ].map(({ label, href }) => (
+        <a className="landing-nav-link" key={href} href={href} style={{ font: '700 13px/1 var(--font-family)', color: '#5F5C4D', textDecoration: 'none', padding: '10px 14px', borderRadius: 9999, whiteSpace: 'nowrap' }}>{label}</a>
       ))}
     </div>
   </div>

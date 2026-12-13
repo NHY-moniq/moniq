@@ -10,6 +10,11 @@
 <style>
   html, body { margin: 0; background: var(--bg); color: var(--fg1); font-family: var(--font-family); scroll-behavior: smooth; }
   body { overflow-x: hidden; }
+  /* Section padding already clears the fixed navigation; keep a little extra space. */
+  .landing-section[id] { scroll-margin-top: 24px; }
+  @media (prefers-reduced-motion: reduce) {
+    html, body { scroll-behavior: auto; }
+  }
   a { color: inherit; text-decoration: none; }
   * { box-sizing: border-box; }
   button { font-family: var(--font-family); }
